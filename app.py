@@ -85,6 +85,8 @@ def health():
     return jsonify({
         "status": "healthy" if status_code == 200 else "unhealthy",
         "configuration": config_status,
+        "wsdl_url": SERVICEPOWER_WSDL,
+        "environment": "STAGING" if "stag" in SERVICEPOWER_WSDL.lower() else "PRODUCTION",
         "timestamp": datetime.now().isoformat()
     }), status_code
 
